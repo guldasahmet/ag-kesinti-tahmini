@@ -173,3 +173,6 @@ config.local.py
 *.csv.zip
 *.tar.gz
 *.zip
+
+# Developer-specific editor settings
+.claude/settings.local.json

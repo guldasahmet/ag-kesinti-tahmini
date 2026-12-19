@@ -1,8 +1,13 @@
-# LoPy4 Tabanlı Kablosuz Ağ Kesintisi Tahmin Sistemi
+# LoPy4 ile kablosuz ağ kesintisi tahmini
 
-**Pycom LoPy4** mikrodenetleyicilerle kablosuz ağ bağlantı kalitesini gerçek zamanlı izleyen ve makine öğrenmesi ile kesintileri önceden tahmin eden sistem.
+İki LoPy4 kartından gelen sinyal gücü ve gecikme ölçümlerini kullanarak bağlantı kalitesini izleyen ekip projesi. Flask panelinde bağlantı durumunu ve tahminleri birlikte gösterir.
 
----
+<p align="center">
+  <img src="docs/assets/cover.jpg" width="780" alt="Kablosuz bağlantıyı izleyen iki mikrodenetleyici kartı">
+  <br><sub>Temsili kapak görseli yapay zekâ ile üretildi.</sub>
+</p>
+
+[Sunum (PDF)](docs/presentation/sunum.pdf) · [Slaytlar](docs/presentation) · [Model eğitimi](ml/train.py) · [Web paneli](web/app.py)
 
 ## 📋 Proje Bilgileri
 
@@ -25,7 +30,7 @@ Sistem, **RSSI** (sinyal gücü) ve **RTT** (gecikme) metriklerini analiz ederek
 
 **Temel Özellikler:**
 - 📡 Gerçek zamanlı RSSI/RTT izleme
-- 🤖 %85+ doğrulukla kesinti tahmini
+- 🤖 Random Forest ile kesinti tahmini
 - 📊 Web dashboard ile canlı görselleştirme
 - ⚠️ 4 seviyeli uyarı sistemi (Normal → Kritik)
 
@@ -86,7 +91,7 @@ Tarayıcıda açın: `http://localhost:5001`
 ### ML Modeli
 - **Algoritma:** Random Forest (100 ağaç)
 - **Özellikler:** 13 adet (RSSI/RTT istatistikleri, trend analizi)
-- **Doğruluk:** %85-92
+- **Ders raporunda belirtilen doğruluk:** %85–92. Bu oran farklı ağlara genellenemez.
 - **Eğitim:** 5-fold cross validation
 
 ---
@@ -192,7 +197,7 @@ telnet 192.168.4.1 12346
 - **RTT Aralığı:** 20 ~ 500 ms
 - **Ölçüm Sıklığı:** ~1 saniye
 - **Tahmin Süresi:** < 10 ms
-- **Model Doğruluğu:** %85-92
+
 
 ---
 
